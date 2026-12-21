@@ -1,10 +1,9 @@
-
 /* ===== 基本カラー設定 ===== */
 
 :root {
-  --main-color: #0284c7;   /* 宮古ブルー */
-  --sub-color: #38bdf8;    /* 明るい水色 */
-  --bg-color: #effaff;     /* 空や海をイメージした背景 */
+  --main-color: #0284c7;
+  --sub-color: #38bdf8;
+  --bg-color: #effaff;
   --text-color: #222222;
 }
 
@@ -12,10 +11,9 @@
   box-sizing: border-box;
 }
 
-/* ===== ページ全体 ===== */
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -26,14 +24,30 @@ body {
   color: var(--text-color);
 }
 
-/* ===== ヘッダー・フッター ===== */
+/* ===== Bootstrapカラー変更 ===== */
 
-.site-header,
-.site-footer {
+:root {
+  --bs-primary: #0284c7;
+  --bs-primary-rgb: 2, 132, 199;
+  --bs-link-color: #0284c7;
+  --bs-link-hover-color: #0369a1;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0284c7;
+  --bs-btn-border-color: #0284c7;
+  --bs-btn-hover-bg: #0369a1;
+  --bs-btn-hover-border-color: #0369a1;
+  --bs-btn-active-bg: #075985;
+  --bs-btn-active-border-color: #075985;
+}
+
+/* ===== ヘッダー ===== */
+
+.site-header {
   background: linear-gradient(135deg, #0284c7, #38bdf8);
-  color: #ffffff;
-  text-align: center;
-  padding: 32px 16px;
+  color: white;
+  padding: 35px 16px;
 }
 
 .site-header h1 {
@@ -43,34 +57,51 @@ body {
 }
 
 .site-header p {
-  margin: 4px 0 0;
-  font-size: 17px;
+  margin: 5px 0 0;
+  font-size: 16px;
 }
 
-.site-footer {
-  padding: 24px 16px;
-  font-size: 14px;
+/* ===== ナビゲーション ===== */
+
+.custom-navbar {
+  background-color: #0284c7;
 }
 
-/* ===== メインコンテンツ ===== */
-
-.container {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 0 16px;
+.custom-navbar .navbar-brand,
+.custom-navbar .nav-link {
+  color: white;
+  font-weight: bold;
 }
 
-/* ===== 各セクション ===== */
+.custom-navbar .nav-link:hover,
+.custom-navbar .navbar-brand:hover {
+  color: #dff6ff;
+}
 
-section {
-  background: #ffffff;
+.custom-navbar .navbar-toggler {
+  border-color: white;
+}
+
+.custom-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
+}
+
+/* ハンバーガーメニューの色 */
+.custom-navbar .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* ===== コンテンツ ===== */
+
+.content-section {
+  background: white;
   margin-bottom: 28px;
   padding: 28px;
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(0, 100, 150, 0.08);
 }
 
-h2 {
+.content-section h2 {
   color: var(--main-color);
   border-left: 6px solid var(--sub-color);
   padding-left: 12px;
@@ -79,97 +110,83 @@ h2 {
   font-size: 23px;
 }
 
-section p {
+.content-section p {
   line-height: 2;
 }
 
-/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
+/* ===== カード ===== */
 
-.map iframe,
-.video iframe {
-  display: block;
+.spot-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 100, 150, 0.12);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.spot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 100, 150, 0.2);
+}
+
+.spot-card img {
   width: 100%;
-  height: auto;
+  height: 200px;
+  object-fit: cover;
+}
+
+.spot-card .card-title {
+  color: var(--main-color);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.spot-card .card-text {
+  font-size: 15px;
+}
+
+/* ===== 地図・動画 ===== */
+
+.ratio iframe {
   border: none;
   border-radius: 10px;
 }
 
-.map iframe {
-  aspect-ratio: 4 / 3;
-}
-
-.video iframe {
-  aspect-ratio: 16 / 9;
-}
-
-/* ===== 動画の説明 ===== */
-
 .note {
-  font-size: 0.85em;
-  color: #666666;
-}
-
-/* ===== リンク ===== */
-
-a {
-  color: var(--main-color);
-  text-decoration: none;
-}
-
-a:hover {
-  color: #0369a1;
-  text-decoration: underline;
-}
-
-/* ===== お問い合わせフォーム ===== */
-
-.contact label {
-  display: block;
   margin-top: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ===== お問い合わせ ===== */
+
+.contact-form .form-label {
   font-weight: bold;
 }
 
-.contact input,
-.contact textarea {
-  width: 100%;
-  padding: 12px;
-  font-size: 1em;
+.contact-form .form-control {
   border: 1px solid #cbdde8;
-  border-radius: 6px;
   background: #f8fcff;
-  font-family: sans-serif;
 }
 
-.contact input:focus,
-.contact textarea:focus {
-  outline: none;
+.contact-form .form-control:focus {
   border-color: var(--main-color);
   box-shadow: 0 0 5px rgba(2, 132, 199, 0.2);
 }
 
-/* ===== 送信ボタン ===== */
+/* ===== フッター ===== */
 
-.contact button {
-  margin-top: 16px;
-  padding: 12px 32px;
-  font-size: 1em;
-  color: #ffffff;
-  background: var(--main-color);
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.contact button:hover {
-  background: #0369a1;
-  transform: translateY(-2px);
+.site-footer {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: white;
+  padding: 25px 16px;
 }
 
 /* ===== スマートフォン対応 ===== */
 
 @media screen and (max-width: 600px) {
-
   .site-header {
     padding: 25px 12px;
   }
@@ -179,26 +196,23 @@ a:hover {
   }
 
   .site-header p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
-  .container {
-    margin: 20px auto;
-    padding: 0 12px;
-  }
-
-  section {
+  .content-section {
     padding: 20px;
     margin-bottom: 20px;
   }
 
-  h2 {
+  .content-section h2 {
     font-size: 20px;
   }
 
-  section p {
+  .content-section p {
     font-size: 15px;
   }
 
+  .spot-card img {
+    height: 190px;
+  }
 }
-
